@@ -1,0 +1,99 @@
+# X96Q Pro TV box (reports as "D9 PRO 5G"; build X96QPRO-20251220-H313-2), HiSilicon hi3798mv310, armv7l,
+# Android 9 (SDK 28), test-keys build with root. Candidate list, NOT a tested list: nobody has run it on this
+# box yet, so boxes/x96q-pro/run.sh only applies the lines whose package is actually installed, asks about
+# every "ask" line, and disables in small batches with a screenshot after each.
+#
+# Apply:   TV_HOST=<box ip> boxes/x96q-pro/run.sh plan     # builds work/x96q-pro/plan.txt from this file
+#          TV_HOST=<box ip> boxes/x96q-pro/run.sh debloat  # disables it in batches (tools/disable.sh)
+# Undo:    TV_HOST=<box ip> boxes/x96q-pro/run.sh restore
+# Everything is DISABLED for user 0 (pm disable-user --user 0), never uninstalled, and root is never used.
+#
+# Tags (read by run.sh; tools/disable.sh strips them as ordinary trailing comments):
+#   no tag            disabled whenever installed
+#   # ask-yes: ...    asked one by one, Enter = disable
+#   # ask-no:  ...    asked one by one, Enter = keep
+#
+# Left alone on purpose (never add these): anything com.hisilicon.* (the HiSilicon system services behind
+# HDMI output, video decoding, the remote and quick boot), the on-screen keyboard, Bluetooth, Wi-Fi and
+# Ethernet settings, com.android.tv.settings, Play Store and Play Services, and the core packages that
+# tools/disable.sh refuses anyway. The stock launcher is not in this list: run.sh drop-stock disables it
+# separately, only after the new launcher has been Home across a reboot.
+#
+# Firmware updater: the box's own updater is kept unless you say otherwise. Adups FOTA is the exception and is
+# offered with Enter = disable: it is the updater that was caught sending phone owners' messages, contacts
+# and app lists to servers in China (Kryptowire, 2016), and a no-name box with a fake "H313" build name is
+# unlikely to get a real update from it anyway.
+
+# Phone and tablet leftovers from AOSP: nothing on a TV box uses them
+com.android.calendar
+com.android.email
+com.android.contacts
+com.android.dialer
+com.android.mms
+com.android.smspush
+com.android.stk
+com.android.cellbroadcastreceiver
+com.android.emergency
+com.android.deskclock
+com.android.calculator2
+com.android.soundrecorder
+com.android.camera2
+com.android.quicksearchbox
+com.android.egg
+com.android.printspooler
+com.android.bips
+com.android.wallpaper.livepicker
+com.android.musicvis
+com.android.magicsmoke
+com.android.galaxy4
+com.android.noisefield
+com.android.phasebeam
+com.android.dreams.phototable
+com.android.browser                    # the old AOSP browser; the system WebView is a different package
+
+# Preloaded junk seen on no-name boxes: app stores that push ads, cleaners, adware file managers
+com.estrongs.android.pop               # ask-yes: ES File Explorer (ad-supported, pulled from Google Play in 2019)
+com.dangbeimarket                      # ask-yes: Dangbei app market (Chinese store, ads)
+com.dangbei.tvlauncher.service         # ask-yes: Dangbei background service
+com.shafa.market                       # ask-yes: Shafa market (Chinese store)
+com.xiaobaifile.tv                     # ask-yes: Xiaobai file manager (ads)
+com.cleanmaster.mguard                 # ask-yes: Clean Master (ads, tracking)
+com.cleanmaster.security               # ask-yes: CM Security (ads, tracking)
+com.cm.tvcleaner                       # ask-yes: TV cleaner (ads)
+com.android.music                      # ask-yes: the old AOSP music player
+com.android.gallery3d                  # ask-yes: the old AOSP gallery (photos from USB still open in a file manager)
+com.google.android.music               # ask-yes: Google Play Music (shut down in 2020)
+com.google.android.videos              # ask-yes: Google Play Movies (replaced by Google TV)
+com.google.android.play.games          # ask-yes: Google Play Games
+com.google.android.feedback            # ask-yes: Google feedback reporter
+
+# Recommendations and telemetry
+com.google.android.tvrecommendations   # ask-yes: Android TV recommendation rows (only the stock launcher shows them)
+com.google.android.leanbacklauncher.recommendations  # ask-yes: recommendation rows for the old Leanback launcher
+com.adups.fota                         # ask-yes: Adups FOTA updater (see the header)
+com.adups.fota.sysoper                 # ask-yes: Adups FOTA helper (see the header)
+com.redstone.ota.ui                    # ask-no: Redstone OTA updater (firmware updates; keep unless you never update)
+com.abupdate.fota                      # ask-no: ABUpdate OTA updater (firmware updates; keep unless you never update)
+
+# Casting and screen mirroring
+com.google.android.apps.mediashell     # ask-no: Chromecast built-in (cast from a phone)
+com.ionitech.airscreen                 # ask-no: AirScreen (AirPlay / Cast receiver)
+com.waxrain.airplaydmr                 # ask-no: AirPin (AirPlay receiver)
+com.hpplay.happyplay.aw                # ask-no: Lebo / HappyCast screen mirroring
+
+# Voice and the Google app
+com.google.android.katniss             # ask-no: Google app for Android TV (voice search from the remote)
+com.google.android.backdrop            # ask-no: Ambient Mode screensaver (Google photos, weather)
+
+# Streaming and media apps: kept unless you say so
+com.google.android.youtube.tv          # ask-no: YouTube
+com.google.android.youtube.tvmusic     # ask-no: YouTube Music
+com.google.android.youtube.tvkids      # ask-no: YouTube Kids
+com.netflix.ninja                      # ask-no: Netflix
+com.netflix.mediaclient                # ask-no: Netflix (phone version)
+com.amazon.amazonvideo.livingroom      # ask-no: Prime Video
+com.disney.disneyplus                  # ask-no: Disney+
+com.spotify.tv.android                 # ask-no: Spotify
+org.xbmc.kodi                          # ask-no: Kodi
+com.facebook.katana                    # ask-no: Facebook
+com.android.chrome                     # ask-no: Chrome
